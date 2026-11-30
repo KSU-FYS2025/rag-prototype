@@ -109,7 +109,8 @@ async def navigate(query: str) -> dict:
     clarification question.
 
     Args:
-        query: What the user said, verbatim (e.g. "take me to room 3436").
+        query: The user's request, self-contained. Pass it verbatim unless it refers to something from earlier in
+            the conversation; then spell that reference out (e.g. "take me back there" -> "take me to Room 3436").
 
     Returns:
         Either {"response": ...}, a conversational reply to read out loud, or {"actions": [...]}, the actions the
