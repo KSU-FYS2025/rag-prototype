@@ -289,12 +289,25 @@ async def llm_verdict(
         ),
     )
     if isinstance(resp.parsed, Verdict):
-        return resp.parsed
-    return Verdict.model_validate_json(resp.text or '{"sub_queries": []}')
+        verdict = resp.parsed
+    else:
+        verdict = Verdict.model_validate_json(resp.text or '{"sub_queries": []}')
+
+    if not verdict.sub_queries:
+        finish = resp.candidates[0].finish_reason if resp.candidates else None
+        print(
+            f"[subquery_correctness] judge returned no sub-queries for {original_request!r} "
+            f"(finish_reason={finish}, text={(resp.text or '')[:200]!r})"
+        )
+    return verdict
 
 
 def majority(verdicts: list[Verdict]) -> list[SubQueryVerdict]:
     """Majority vote per sub-query, among samples that agree on the sub-query count."""
+    # A sample with no sub-queries is a failed judge call, not a vote for "zero".
+    verdicts = [v for v in verdicts if v.sub_queries]
+    if not verdicts:
+        return []
     count = Counter(len(v.sub_queries) for v in verdicts).most_common(1)[0][0]
     agreeing = [v for v in verdicts if len(v.sub_queries) == count]
     merged = []
@@ -396,6 +409,13 @@ async def subquery_correctness(
             for _ in range(JUDGE_SAMPLES)
         ]
         sub_verdicts = majority(samples)
+        if not sub_verdicts:
+            # Every judge sample failed, so nothing was graded. Not the agent's fault.
+            print(
+                f"[subquery_correctness] {original_request!r} ({category}): not evaluated, "
+                "judge returned no sub-queries"
+            )
+            return EvaluationResult(overall_eval_status=EvalStatus.NOT_EVALUATED)
 
         for i, sv in enumerate(sub_verdicts):
             action = actions[i] if i < len(actions) else None
