@@ -11,12 +11,31 @@ from app.poi.models import POI
 
 ROOM_RE = re.compile(r"\broom\s+([A-Z]?\d{3,4})\b", re.IGNORECASE)
 
+# Everything POI needs except the embedding, which would otherwise end up in
+# actions_agent's prompt (768 numbers per POI).
+POI_FIELDS = [
+    "id",
+    "name",
+    "title",
+    "poiName",
+    "description",
+    "type",
+    "parentName",
+    "position",
+    "rotation",
+    "localPosition",
+    "localRotation",
+]
+
 
 def room_lookup(room: str) -> list[dict]:
     with get_db_gen() as db:
         db.load_collection("poi")
         return db.query(
-            collection_name="poi", filter=f'name like "%{room}%"', limit=9
+            collection_name="poi",
+            filter=f'name like "%{room}%"',
+            output_fields=POI_FIELDS,
+            limit=9,
         )
 
 
