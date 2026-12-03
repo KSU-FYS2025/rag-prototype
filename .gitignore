@@ -9,3 +9,7 @@
 /.idea
 /results/thinking_mode_report_figs
 /.junie
+*.pdf
+*.jpg
+*.png
+*.jpeg
