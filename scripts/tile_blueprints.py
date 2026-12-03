@@ -17,6 +17,7 @@ import argparse
 import math
 from pathlib import Path
 
+# pyrefly: ignore [missing-import]
 import fitz
 from PIL import Image
 
@@ -48,7 +49,9 @@ def tile_boxes(width: float, height: float, tile_size: float, overlap: float):
             yield row + 1, col + 1, (x0, y0, x0 + tile_w, y0 + tile_h)
 
 
-def tile_pdf(path: Path, out_dir: Path, zoom: float, tile_size: int, overlap: float) -> int:
+def tile_pdf(
+    path: Path, out_dir: Path, zoom: float, tile_size: int, overlap: float
+) -> int:
     count = 0
     matrix = fitz.Matrix(zoom, zoom)
     with fitz.open(path) as doc:
@@ -84,21 +87,39 @@ def find_inputs(paths: list[Path]) -> list[Path]:
     files = []
     for path in paths:
         if path.is_dir():
-            files.extend(sorted(p for p in path.iterdir() if p.suffix.lower() in IMAGE_TYPES | {".pdf"}))
+            files.extend(
+                sorted(
+                    p
+                    for p in path.iterdir()
+                    if p.suffix.lower() in IMAGE_TYPES | {".pdf"}
+                )
+            )
         else:
             files.append(path)
     return files
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("inputs", nargs="+", type=Path, help="PDFs, images, or folders containing them")
-    parser.add_argument("--zoom", type=float, default=3.0, help="PDF zoom; 3 = 300%% (default: 3)")
-    parser.add_argument(
-        "--tile-size", type=int, default=1600, help="longer side of a tile in pixels, before overlap (default: 1600)"
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument(
-        "--overlap", type=float, default=0.15, help="how much neighboring tiles overlap, 0.15 = 15%% (default: 0.15)"
+        "inputs", nargs="+", type=Path, help="PDFs, images, or folders containing them"
+    )
+    parser.add_argument(
+        "--zoom", type=float, default=3.0, help="PDF zoom; 3 = 300%% (default: 3)"
+    )
+    parser.add_argument(
+        "--tile-size",
+        type=int,
+        default=1600,
+        help="longer side of a tile in pixels, before overlap (default: 1600)",
+    )
+    parser.add_argument(
+        "--overlap",
+        type=float,
+        default=0.15,
+        help="how much neighboring tiles overlap, 0.15 = 15%% (default: 0.15)",
     )
     args = parser.parse_args()
 
