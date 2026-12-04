@@ -8,9 +8,13 @@ Each input file gets its own folder next to it, named "<file name>_tiles", with 
 PDF pages are rendered at the given zoom (3 = 300%, like a PDF viewer at 300%). Images are tiled at
 their own resolution. Every tile has the same aspect ratio as its page or image.
 
+With no arguments, it tiles every PDF in the current folder. A folder argument tiles every PDF directly
+inside it (not in subfolders). Images are only tiled when named directly.
+
 Usage:
-    uv run scripts/tile_blueprints.py blueprint.pdf
+    uv run scripts/tile_blueprints.py
     uv run scripts/tile_blueprints.py path/to/folder --zoom 3 --tile-size 1600 --overlap 0.15
+    uv run scripts/tile_blueprints.py blueprint.pdf scan.png
 """
 
 import argparse
@@ -84,16 +88,11 @@ def tile_image(path: Path, out_dir: Path, tile_size: int, overlap: float) -> int
 
 
 def find_inputs(paths: list[Path]) -> list[Path]:
+    """Expands folders into the PDFs directly inside them; files are used as given."""
     files = []
     for path in paths:
         if path.is_dir():
-            files.extend(
-                sorted(
-                    p
-                    for p in path.iterdir()
-                    if p.suffix.lower() in IMAGE_TYPES | {".pdf"}
-                )
-            )
+            files.extend(sorted(p for p in path.iterdir() if p.suffix.lower() == ".pdf"))
         else:
             files.append(path)
     return files
@@ -104,7 +103,11 @@ def main():
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument(
-        "inputs", nargs="+", type=Path, help="PDFs, images, or folders containing them"
+        "inputs",
+        nargs="*",
+        type=Path,
+        default=[Path(".")],
+        help="PDFs, images, or folders of PDFs (default: every PDF in the current folder)",
     )
     parser.add_argument(
         "--zoom", type=float, default=3.0, help="PDF zoom; 3 = 300%% (default: 3)"
@@ -123,7 +126,12 @@ def main():
     )
     args = parser.parse_args()
 
-    for path in find_inputs(args.inputs):
+    inputs = find_inputs(args.inputs)
+    if not inputs:
+        print("No PDFs found.")
+        return
+
+    for path in inputs:
         if not path.is_file():
             print(f"Skipping {path}: not found")
             continue
