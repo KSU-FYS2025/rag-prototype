@@ -17,12 +17,13 @@ anything larger is scaled down again by the model, losing the detail the zoom ad
 tiles overlap by --overlap of a tile's size, so rooms cut by one tile's edge appear whole in the next
 (as long as a room is smaller than the overlap band plus a tile).
 
-With no arguments, it tiles every PDF in the current folder. A folder argument tiles every PDF directly
+With no arguments, it tiles every PDF in the folder this script is in, wherever it is run from, so
+it can be copied next to the blueprints and run there. A folder argument tiles every PDF directly
 inside it (not in subfolders). Images are only tiled when named directly. Re-running replaces the
 tiles, overviews and manifest from the previous run in that folder; other files are left alone.
 
 Usage:
-    uv run scripts/tile_blueprints.py
+    uv run path/to/blueprints/tile_blueprints.py   (tiles the PDFs next to the script)
     uv run scripts/tile_blueprints.py path/to/folder --zoom 3 --tile-size 1600 --overlap 0.15
     uv run scripts/tile_blueprints.py blueprint.pdf scan.png --overview-size 1024
 """
@@ -39,6 +40,8 @@ from PIL import Image
 
 IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"}
 MANIFEST_NAME = "manifest.json"
+# Default input: the folder containing this script, not the folder it is run from.
+SCRIPT_DIR = Path(__file__).resolve().parent
 # Files this script writes; only these are removed when re-tiling a folder.
 GENERATED_FILES = re.compile(
     r"^(page\d+_)?(r\d+c\d+|overview)\.png$|^" + re.escape(MANIFEST_NAME) + "$"
@@ -221,8 +224,8 @@ def main():
         "inputs",
         nargs="*",
         type=Path,
-        default=[Path(".")],
-        help="PDFs, images, or folders of PDFs (default: every PDF in the current folder)",
+        default=[SCRIPT_DIR],
+        help="PDFs, images, or folders of PDFs (default: every PDF in this script's folder)",
     )
     parser.add_argument(
         "--zoom", type=float, default=3.0, help="PDF zoom; 3 = 300%% (default: 3)"
@@ -255,7 +258,8 @@ def main():
 
     inputs = find_inputs(args.inputs)
     if not inputs:
-        print("No PDFs found.")
+        where = ", ".join(str(p) for p in args.inputs)
+        print(f"No PDFs found in {where}.")
         return
 
     for path in inputs:
