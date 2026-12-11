@@ -16,6 +16,10 @@ Writes into each tiles folder:
       * "one_sided" on an adjacency the other room doesn't confirm
       * "in_pdf_text": false on a room number missing from the PDF's own text (likely misread)
       * "conflicts" where tiles disagree about a room's label or size
+      * "access_problems": rooms with no door/opening, or only reachable through another
+        non-corridor room
+      * "walkable_areas": groups of rooms connected by doors/openings (more than one means
+        part of the floor can't be reached from the rest)
 
 Everything stays on this machine: images go only to the Ollama server at OLLAMA_HOST.
 
@@ -193,12 +197,20 @@ def summarize_folder(client: Client, args: argparse.Namespace, folder: Path, tem
 
     readings_by_page = {}
     failures = 0
+    skipped = []
     for page in manifest["pages"]:
         floor = f"{base_floor} (page {page['page']})" if multi_page else base_floor
         overview = folder / page["overview"]
+        use_overview = not args.no_overview and overview.is_file()
+        if not args.no_overview and not overview.is_file():
+            print(f"  {page['overview']} not found; sending tiles without it")
         readings = []
         for tile in page["tiles"]:
             tile_path = folder / tile["file"]
+            # Tiles can be deleted on purpose (e.g. ones with no rooms); just leave them out.
+            if not tile_path.is_file():
+                skipped.append(tile["file"])
+                continue
             out_path = summary_dir / f"{tile_path.stem}.json"
             tile_hash = sha256(tile_path)
 
@@ -216,7 +228,7 @@ def summarize_folder(client: Client, args: argparse.Namespace, folder: Path, tem
             prompt = build_prompt(
                 template, floor, tile["file"], describe_position(tile, page["grid"])
             )
-            images = [tile_path] if args.no_overview else [overview, tile_path]
+            images = [overview, tile_path] if use_overview else [tile_path]
             try:
                 reading = read_tile(client, args, prompt, images)
             except Exception as e:  # keep going; the tile is reported and retried next run
@@ -244,6 +256,8 @@ def summarize_folder(client: Client, args: argparse.Namespace, folder: Path, tem
         "source": manifest["source"],
         "model": args.model,
         "failed_tiles": failures,
+        # Listed in the manifest but not on disk, so not read
+        "skipped_tiles": skipped,
         "pages": [
             merge_page(floor, page, readings)
             for floor, page, readings in readings_by_page.values()
@@ -336,13 +350,80 @@ def merge_page(floor: str, page: dict, readings: list[tuple[dict, TileReading]])
             )
         room["adjacent"] = adjacent
 
+    walkable = walkable_links(rooms)
     return {
         "floor": floor,
         "page": page["page"],
         "pdf_has_text_layer": bool(pdf_words),
         "rooms": sorted(rooms.values(), key=lambda r: r["number"] or ""),
         "unnumbered_sections": unnumbered,
+        "access_problems": access_problems(rooms, walkable),
+        "walkable_areas": walkable_areas(rooms, walkable),
     }
+
+
+# ---------------------------------------------------------------------------
+# Checks for route planning
+# ---------------------------------------------------------------------------
+CIRCULATION_WORDS = ("CORRIDOR", "ATRIUM", "CIR", "LOBBY", "HALL", "VESTIBULE")
+
+
+def is_circulation(room: dict) -> bool:
+    label = (room["label"] or "").upper()
+    return any(word in label for word in CIRCULATION_WORDS)
+
+
+def walkable_links(rooms: dict[str, dict]) -> dict[str, set[str]]:
+    """Room key -> keys reachable through a door or opening, counting a link reported by either side."""
+    links: dict[str, set[str]] = defaultdict(set)
+    for key, room in rooms.items():
+        for n in room["adjacent"]:
+            n_key = normalize(n["number"])
+            if n_key and n["separation"] in ("door", "open"):
+                links[key].add(n_key)
+                links[n_key].add(key)
+    return links
+
+
+def access_problems(rooms: dict[str, dict], walkable: dict[str, set[str]]) -> list[dict]:
+    """Rooms a route planner couldn't get into: no door or opening at all, or only through
+    another room that isn't a corridor or atrium."""
+    problems = []
+    for key, room in sorted(rooms.items()):
+        if is_circulation(room):
+            continue
+        ways_in = walkable[key]
+        if not ways_in:
+            problem = "no door or opening"
+        elif not any(n in rooms and is_circulation(rooms[n]) for n in ways_in):
+            through = sorted(rooms[n]["number"] if n in rooms else n for n in ways_in)
+            problem = f"only reachable through {', '.join(through)}"
+        else:
+            continue
+        problems.append({"number": room["number"], "label": room["label"], "problem": problem})
+    return problems
+
+
+def walkable_areas(rooms: dict[str, dict], walkable: dict[str, set[str]]) -> list[list[str]]:
+    """Groups of rooms connected by doors and openings. More than one group means part of the
+    floor can't be walked to from the rest. Rooms with no way in are left out; access_problems
+    lists those."""
+    seen: set[str] = set()
+    areas = []
+    for start in rooms:
+        if start in seen or not walkable[start]:
+            continue
+        seen.add(start)
+        stack, area = [start], []
+        while stack:
+            key = stack.pop()
+            area.append(rooms[key]["number"])
+            for n in walkable[key]:
+                if n in rooms and n not in seen:
+                    seen.add(n)
+                    stack.append(n)
+        areas.append(sorted(area))
+    return sorted(areas, key=len, reverse=True)
 
 
 # ---------------------------------------------------------------------------
@@ -422,6 +503,14 @@ def main():
                 f"{sum(r['in_pdf_text'] is False for r in rooms)} not in PDF text, "
                 f"{sum(a['one_sided'] for r in rooms for a in r['adjacent'])} one-sided adjacencies"
             )
+            print(
+                f"  {len(page['access_problems'])} rooms with no proper way in, "
+                f"{len(page['walkable_areas'])} separate walkable areas"
+            )
+            for problem in page["access_problems"]:
+                print(f"    {problem['number']} ({problem['label']}): {problem['problem']}")
+        if summary["skipped_tiles"]:
+            print(f"  skipped {len(summary['skipped_tiles'])} missing tile(s)")
         if summary["failed_tiles"]:
             print(f"  {summary['failed_tiles']} tile(s) failed; re-run to retry them")
         print(f"  -> {folder / FLOOR_SUMMARY_NAME}")
