@@ -20,6 +20,7 @@ Writes into each tiles folder:
         non-corridor room
       * "walkable_areas": groups of rooms connected by doors/openings (more than one means
         part of the floor can't be reached from the rest)
+    Rooms numbered like 31T1, 32M2 or 31C1 are left out of floor_summary.json, including as neighbors.
 
 Everything stays on this machine: images go only to the Ollama server at OLLAMA_HOST.
 
@@ -47,6 +48,7 @@ MANIFEST_NAME = "manifest.json"
 SUMMARY_DIR = "summaries"
 FLOOR_SUMMARY_NAME = "floor_summary.json"
 ILLEGIBLE = "[illegible]"
+SKIPPED_ROOM_NUMBERS = re.compile(r"^\d{2}[TMC]\d$")
 
 Side = Literal["top", "bottom", "left", "right"]
 
@@ -277,6 +279,10 @@ def normalize(number: str | None) -> str | None:
     return re.sub(r"\s+", "", number).upper()
 
 
+def is_skipped_room(key: str) -> bool:
+    return bool(SKIPPED_ROOM_NUMBERS.match(key))
+
+
 def pick(values: list[str | None]) -> tuple[str | None, list[str]]:
     """Most common non-empty value, plus every distinct value if tiles disagree."""
     counts = Counter(v for v in values if v and v != ILLEGIBLE)
@@ -296,7 +302,7 @@ def merge_page(floor: str, page: dict, readings: list[tuple[dict, TileReading]])
             key = normalize(section.number)
             if key is None:
                 unnumbered.append({"tile": tile["file"], **section.model_dump()})
-            else:
+            elif not is_skipped_room(key):
                 observations[key].append((tile["file"], section))
 
     rooms: dict[str, dict] = {}
@@ -311,7 +317,7 @@ def merge_page(floor: str, page: dict, readings: list[tuple[dict, TileReading]])
         for _, section in seen:
             for n in section.adjacent:
                 n_key = normalize(n.number)
-                if n_key is None or n_key == key:
+                if n_key is None or n_key == key or is_skipped_room(n_key):
                     continue
                 entry = neighbors.setdefault(
                     n_key, {"number": n.number, "separations": Counter(), "sides": Counter()}
