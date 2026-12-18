@@ -48,7 +48,7 @@ MANIFEST_NAME = "manifest.json"
 SUMMARY_DIR = "summaries"
 FLOOR_SUMMARY_NAME = "floor_summary.json"
 ILLEGIBLE = "[illegible]"
-SKIPPED_ROOM_NUMBERS = re.compile(r"^\d{2}[TMC]\d$")
+SKIPPED_ROOM_NUMBERS = re.compile(r"^\d{2}[TMCL]\d$")
 
 Side = Literal["top", "bottom", "left", "right"]
 
@@ -184,11 +184,17 @@ def read_tile(
             return TileReading.model_validate_json(content)
         except ValidationError as e:
             last_error = e
-            print(f"    reply did not validate (attempt {attempt}): {e.error_count()} errors")
-    raise RuntimeError(f"no valid reply after {args.retries + 1} attempts: {last_error}")
+            print(
+                f"    reply did not validate (attempt {attempt}): {e.error_count()} errors"
+            )
+    raise RuntimeError(
+        f"no valid reply after {args.retries + 1} attempts: {last_error}"
+    )
 
 
-def summarize_folder(client: Client, args: argparse.Namespace, folder: Path, template: str):
+def summarize_folder(
+    client: Client, args: argparse.Namespace, folder: Path, template: str
+):
     manifest = json.loads((folder / MANIFEST_NAME).read_text("utf-8"))
     summary_dir = folder / SUMMARY_DIR
     summary_dir.mkdir(exist_ok=True)
@@ -223,7 +229,9 @@ def summarize_folder(client: Client, args: argparse.Namespace, folder: Path, tem
                     and saved.get("model") == args.model
                     and saved.get("prompt_sha256") == prompt_hash
                 ):
-                    readings.append((tile, TileReading.model_validate(saved["reading"])))
+                    readings.append(
+                        (tile, TileReading.model_validate(saved["reading"]))
+                    )
                     continue
 
             print(f"  {tile['file']} ...", flush=True)
@@ -233,7 +241,9 @@ def summarize_folder(client: Client, args: argparse.Namespace, folder: Path, tem
             images = [overview, tile_path] if use_overview else [tile_path]
             try:
                 reading = read_tile(client, args, prompt, images)
-            except Exception as e:  # keep going; the tile is reported and retried next run
+            except (
+                Exception
+            ) as e:  # keep going; the tile is reported and retried next run
                 failures += 1
                 print(f"    FAILED: {e}", file=sys.stderr)
                 continue
@@ -265,7 +275,9 @@ def summarize_folder(client: Client, args: argparse.Namespace, folder: Path, tem
             for floor, page, readings in readings_by_page.values()
         ],
     }
-    (folder / FLOOR_SUMMARY_NAME).write_text(json.dumps(floor_summary, indent=1), "utf-8")
+    (folder / FLOOR_SUMMARY_NAME).write_text(
+        json.dumps(floor_summary, indent=1), "utf-8"
+    )
     return floor_summary
 
 
@@ -292,7 +304,9 @@ def pick(values: list[str | None]) -> tuple[str | None, list[str]]:
     return best, sorted(counts) if len(counts) > 1 else []
 
 
-def merge_page(floor: str, page: dict, readings: list[tuple[dict, TileReading]]) -> dict:
+def merge_page(
+    floor: str, page: dict, readings: list[tuple[dict, TileReading]]
+) -> dict:
     pdf_words = {normalize(w) for w in page.get("words", [])} - {None}
     observations: dict[str, list[tuple[str, Section]]] = defaultdict(list)
     unnumbered = []
@@ -320,7 +334,8 @@ def merge_page(floor: str, page: dict, readings: list[tuple[dict, TileReading]])
                 if n_key is None or n_key == key or is_skipped_room(n_key):
                     continue
                 entry = neighbors.setdefault(
-                    n_key, {"number": n.number, "separations": Counter(), "sides": Counter()}
+                    n_key,
+                    {"number": n.number, "separations": Counter(), "sides": Counter()},
                 )
                 entry["separations"][n.separation] += 1
                 entry["sides"][n.side] += 1
@@ -333,7 +348,9 @@ def merge_page(floor: str, page: dict, readings: list[tuple[dict, TileReading]])
             "only_seen_partial": all(s.partial for _, s in seen),
             "in_pdf_text": (key in pdf_words) if pdf_words else None,
             "conflicts": {
-                k: v for k, v in (("label", label_conflicts), ("size", size_conflicts)) if v
+                k: v
+                for k, v in (("label", label_conflicts), ("size", size_conflicts))
+                if v
             },
             "_neighbors": neighbors,
         }
@@ -391,7 +408,9 @@ def walkable_links(rooms: dict[str, dict]) -> dict[str, set[str]]:
     return links
 
 
-def access_problems(rooms: dict[str, dict], walkable: dict[str, set[str]]) -> list[dict]:
+def access_problems(
+    rooms: dict[str, dict], walkable: dict[str, set[str]]
+) -> list[dict]:
     """Rooms a route planner couldn't get into: no door or opening at all, or only through
     another room that isn't a corridor or atrium."""
     problems = []
@@ -406,11 +425,15 @@ def access_problems(rooms: dict[str, dict], walkable: dict[str, set[str]]) -> li
             problem = f"only reachable through {', '.join(through)}"
         else:
             continue
-        problems.append({"number": room["number"], "label": room["label"], "problem": problem})
+        problems.append(
+            {"number": room["number"], "label": room["label"], "problem": problem}
+        )
     return problems
 
 
-def walkable_areas(rooms: dict[str, dict], walkable: dict[str, set[str]]) -> list[list[str]]:
+def walkable_areas(
+    rooms: dict[str, dict], walkable: dict[str, set[str]]
+) -> list[list[str]]:
     """Groups of rooms connected by doors and openings. More than one group means part of the
     floor can't be walked to from the rest. Rooms with no way in are left out; access_problems
     lists those."""
@@ -447,7 +470,9 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("folders", nargs="+", type=Path, help="tiles folders from tile_blueprints.py")
+    parser.add_argument(
+        "folders", nargs="+", type=Path, help="tiles folders from tile_blueprints.py"
+    )
     parser.add_argument(
         "--model",
         default=os.environ.get("VLM_MODEL", "gemma4:31b"),
@@ -459,7 +484,8 @@ def main():
         help="Ollama server (default: $OLLAMA_HOST or localhost:11434)",
     )
     parser.add_argument(
-        "--floor", help="floor name used in the prompt (default: the source file's name)"
+        "--floor",
+        help="floor name used in the prompt (default: the source file's name)",
     )
     parser.add_argument(
         "--num-ctx",
@@ -476,10 +502,15 @@ def main():
         "(default: the model's own default)",
     )
     parser.add_argument(
-        "--retries", type=int, default=2, help="retries per tile on an invalid reply (default: 2)"
+        "--retries",
+        type=int,
+        default=2,
+        help="retries per tile on an invalid reply (default: 2)",
     )
     parser.add_argument(
-        "--no-overview", action="store_true", help="send only the tile, not the page overview"
+        "--no-overview",
+        action="store_true",
+        help="send only the tile, not the page overview",
     )
     parser.add_argument(
         "--prompt-file",
@@ -491,13 +522,21 @@ def main():
     )
     args = parser.parse_args()
 
-    template = args.prompt_file.read_text("utf-8") if args.prompt_file else DEFAULT_PROMPT
-    host = args.host if args.host.startswith(("http://", "https://")) else f"http://{args.host}"
+    template = (
+        args.prompt_file.read_text("utf-8") if args.prompt_file else DEFAULT_PROMPT
+    )
+    host = (
+        args.host
+        if args.host.startswith(("http://", "https://"))
+        else f"http://{args.host}"
+    )
     client = Client(host=host)
 
     for folder in args.folders:
         if not (folder / MANIFEST_NAME).is_file():
-            print(f"Skipping {folder}: no {MANIFEST_NAME} (run tile_blueprints.py first)")
+            print(
+                f"Skipping {folder}: no {MANIFEST_NAME} (run tile_blueprints.py first)"
+            )
             continue
         print(f"{folder}:")
         summary = summarize_folder(client, args, folder, template)
@@ -514,7 +553,9 @@ def main():
                 f"{len(page['walkable_areas'])} separate walkable areas"
             )
             for problem in page["access_problems"]:
-                print(f"    {problem['number']} ({problem['label']}): {problem['problem']}")
+                print(
+                    f"    {problem['number']} ({problem['label']}): {problem['problem']}"
+                )
         if summary["skipped_tiles"]:
             print(f"  skipped {len(summary['skipped_tiles'])} missing tile(s)")
         if summary["failed_tiles"]:
