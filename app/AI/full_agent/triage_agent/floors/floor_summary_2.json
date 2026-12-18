@@ -1,0 +1,2453 @@
+{
+ "source": "Atrium_Floor_2.pdf",
+ "model": "gemma4:31b",
+ "failed_tiles": 0,
+ "skipped_tiles": [
+  "page1_r1c1.png",
+  "page1_r1c2.png",
+  "page1_r1c3.png",
+  "page1_r3c1.png",
+  "page1_r3c2.png",
+  "page1_r3c3.png"
+ ],
+ "pages": [
+  {
+   "floor": "Floor 2",
+   "page": 1,
+   "pdf_has_text_layer": true,
+   "rooms": [
+    {
+     "number": "2000A",
+     "label": "LOUNGE",
+     "size": "890 SF",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2050",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2010",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2014",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2016",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000D",
+       "separation": "open",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000C",
+       "separation": "open",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000B",
+       "separation": "open",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2000B",
+     "label": "ATRIUM CIR",
+     "size": "422 SF",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2000A",
+       "separation": "open",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000C",
+       "separation": "open",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2110",
+       "separation": "door",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2112",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2100",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2000C",
+     "label": "CORRIDOR",
+     "size": "582 SF",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2000A",
+       "separation": "open",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000D",
+       "separation": "open",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2039",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2033",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2041",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000B",
+       "separation": "open",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2000D",
+     "label": "ATRIUM CIR",
+     "size": "422 SF",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "EL01",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2210",
+       "separation": "door",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2041",
+       "separation": "wall",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000A",
+       "separation": "open",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000C",
+       "separation": "open",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2010",
+     "label": "RESEARCH",
+     "size": "429 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2050",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000A",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2014",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2014",
+     "label": "RESEARCH",
+     "size": "418 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2010",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000A",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2016",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2016",
+     "label": "OFFICE",
+     "size": "140 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2014",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000A",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2110",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2018",
+     "label": "OFFICE",
+     "size": "127 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2020",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2020",
+     "label": "OFFICE",
+     "size": "129 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2018",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2022",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2022",
+     "label": "OFFICE",
+     "size": "141 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2020",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2024",
+       "separation": "wall",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2024",
+     "label": "STORAGE",
+     "size": "23 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2022",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2026",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2026",
+     "label": "STORAGE",
+     "size": "189 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2024",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2028",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2110",
+       "separation": "wall",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2028",
+     "label": "STORAGE",
+     "size": "129 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2026",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2110",
+       "separation": "wall",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": true
+      }
+     ]
+    },
+    {
+     "number": "2031",
+     "label": "COMPUTER CLASSROOM",
+     "size": "1,181 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2100",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2033",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2033",
+     "label": "RESEARCH",
+     "size": "530 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2000C",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2039",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2031",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2039",
+     "label": "CLASSROOM",
+     "size": "635 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2000C",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2041",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2033",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2041",
+     "label": "LAB",
+     "size": "1,154 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2000D",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000C",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2039",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2050",
+     "label": "COMPUTER CLASSROOM",
+     "size": "795 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2212",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000A",
+       "separation": "wall",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2010",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2100",
+     "label": "CORRIDOR",
+     "size": "1,457 sq ft",
+     "tiles": [
+      "page1_r2c2.png",
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2112",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2111",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000B",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2031",
+       "separation": "wall",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2119A",
+       "separation": "door",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2113",
+       "separation": "open",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2116",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2120",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122",
+       "separation": "open",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122H",
+       "separation": "open",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122G",
+       "separation": "open",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122F",
+       "separation": "open",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2119",
+       "separation": "open",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2125",
+       "separation": "open",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2150",
+       "separation": "door",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2110",
+     "label": "MENS RESTROOM",
+     "size": "410 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2016",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2026",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2112",
+       "separation": "wall",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2111",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000B",
+       "separation": "door",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2111",
+     "label": "COMPUTER CLASSROOM",
+     "size": "790 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": false,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2110",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2112",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2100",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2112",
+     "label": "COMPUTER CLASSROOM",
+     "size": "826 sq ft",
+     "tiles": [
+      "page1_r2c2.png",
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2110",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000B",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2100",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2111",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2116",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2113",
+     "label": "CORRIDOR",
+     "size": "135 sq ft",
+     "tiles": [
+      "page1_r2c2.png",
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2100",
+       "separation": "open",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2113C",
+       "separation": "open",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2113B",
+       "separation": "door",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2113D",
+       "separation": "door",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2113A",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2119B",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2119A",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2113A",
+     "label": "OFFICE",
+     "size": "125 sq ft",
+     "tiles": [
+      "page1_r2c2.png",
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2113B",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2119B",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2113",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2113B",
+     "label": "OFFICE",
+     "size": "125 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2113C",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2113A",
+       "separation": "wall",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2113",
+       "separation": "door",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2113C",
+     "label": null,
+     "size": "21 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2113D",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2113B",
+       "separation": "wall",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2113",
+       "separation": "open",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2113D",
+     "label": "OFFICE",
+     "size": "164 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2100",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": true
+      },
+      {
+       "number": "2113C",
+       "separation": "wall",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2113",
+       "separation": "door",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2116",
+     "label": "COMPUTER CLASSROOM",
+     "size": "790 sq ft",
+     "tiles": [
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2112",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2120",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2100",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2119",
+     "label": "COMPUTER LAB",
+     "size": "2132 SF",
+     "tiles": [
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2100",
+       "separation": "open",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2119A",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2119B",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2125",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2119A",
+     "label": "OFFICE",
+     "size": "148 sq ft",
+     "tiles": [
+      "page1_r2c2.png",
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2100",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2113",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2119B",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2119",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2119B",
+     "label": "OFFICE",
+     "size": "148 sq ft",
+     "tiles": [
+      "page1_r2c2.png",
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2113",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2113A",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2119A",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2119",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2120",
+     "label": "MAC COMPUTER CLASSROOM",
+     "size": "1030 sq ft",
+     "tiles": [
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2116",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122A",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2100",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2122",
+     "label": "RECEPTION",
+     "size": "150 sq ft",
+     "tiles": [
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2122A",
+       "separation": "open",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2100",
+       "separation": "open",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2120",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": true
+      },
+      {
+       "number": "2122J",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2122A",
+     "label": "OFFICE",
+     "size": "148 sq ft",
+     "tiles": [
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2122",
+       "separation": "open",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2120",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122B",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2122B",
+     "label": "OFFICE",
+     "size": "122 sq ft",
+     "tiles": [
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2122J",
+       "separation": "open",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122A",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122C",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2122C",
+     "label": "OFFICE",
+     "size": "123 sq ft",
+     "tiles": [
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2122E",
+       "separation": "open",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122B",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122D",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2122D",
+     "label": "OFFICE",
+     "size": "125 sq ft",
+     "tiles": [
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2122F",
+       "separation": "open",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122C",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "21S1",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2122E",
+     "label": "STORAGE",
+     "size": "111 sq ft",
+     "tiles": [
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2122C",
+       "separation": "open",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122G",
+       "separation": "open",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122J",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122F",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2122F",
+     "label": "OFFICE",
+     "size": "113 sq ft",
+     "tiles": [
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2122D",
+       "separation": "open",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2100",
+       "separation": "open",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122E",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "21S1",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2122G",
+     "label": "OFFICE",
+     "size": "122 sq ft",
+     "tiles": [
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2122E",
+       "separation": "open",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2100",
+       "separation": "open",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122H",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122F",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": true
+      }
+     ]
+    },
+    {
+     "number": "2122H",
+     "label": "OFFICE",
+     "size": "138 sq ft",
+     "tiles": [
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2122J",
+       "separation": "open",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2100",
+       "separation": "open",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": true
+      },
+      {
+       "number": "2122G",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2122J",
+     "label": "STORAGE",
+     "size": "187 sq ft",
+     "tiles": [
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": false,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2122B",
+       "separation": "open",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122H",
+       "separation": "open",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122E",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2125",
+     "label": "COMPUTER CLASSROOM",
+     "size": "954 sq ft",
+     "tiles": [
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2100",
+       "separation": "open",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2119",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2150",
+     "label": null,
+     "size": "55 sq ft",
+     "tiles": [
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "21S1",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2100",
+       "separation": "door",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "21S1",
+     "label": null,
+     "size": null,
+     "tiles": [
+      "page1_r2c3.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2150",
+       "separation": "wall",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122D",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2122F",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2200",
+     "label": "CORRIDOR",
+     "size": "1,592 sq ft",
+     "tiles": [
+      "page1_r2c1.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "22S2",
+       "separation": "door",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2228",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2224",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2220",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2216",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2229",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2225",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2221",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2217",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2213",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2210",
+     "label": "WOMENS RESTROOM",
+     "size": "380 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2212",
+       "separation": "door",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2000D",
+       "separation": "door",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2212",
+     "label": "STUDY",
+     "size": "587 sq ft",
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2050",
+       "separation": "wall",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2216",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "EL01",
+       "separation": "door",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2210",
+       "separation": "door",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2213",
+     "label": "COMPUTER",
+     "size": "608 sq ft",
+     "tiles": [
+      "page1_r2c1.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2217",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2200",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2216",
+     "label": "CLASSROOM_MAC",
+     "size": "838 sq ft",
+     "tiles": [
+      "page1_r2c1.png",
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {
+      "size": [
+       "838 sq ft",
+       "839 sq ft"
+      ]
+     },
+     "adjacent": [
+      {
+       "number": "2220",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2200",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2212",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2217",
+     "label": "COMPUTER CLASSROOM",
+     "size": "867 sq ft",
+     "tiles": [
+      "page1_r2c1.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2221",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2213",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2200",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2220",
+     "label": "COMPUTER CLASSROOM",
+     "size": "860 sq ft",
+     "tiles": [
+      "page1_r2c1.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2224",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2216",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2200",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2221",
+     "label": "OPEN LAB",
+     "size": "640 sq ft",
+     "tiles": [
+      "page1_r2c1.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2225",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2217",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2200",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2224",
+     "label": "COMPUTER CLASSROOM",
+     "size": "897 sq ft",
+     "tiles": [
+      "page1_r2c1.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2228",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2220",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2200",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2225",
+     "label": "COMPUTER CLASSROOM",
+     "size": "890 sq ft",
+     "tiles": [
+      "page1_r2c1.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2229",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2221",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2200",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2228",
+     "label": "COMPUTER LAB",
+     "size": "824 sq ft",
+     "tiles": [
+      "page1_r2c1.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "22S2",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2224",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2200",
+       "separation": "door",
+       "side": "bottom",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "2229",
+     "label": "COMPUTER CLASSROOM",
+     "size": "943 sq ft",
+     "tiles": [
+      "page1_r2c1.png"
+     ],
+     "only_seen_partial": false,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "22S2",
+       "separation": "wall",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2225",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2200",
+       "separation": "door",
+       "side": "top",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "22S2",
+     "label": null,
+     "size": null,
+     "tiles": [
+      "page1_r2c1.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2228",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2200",
+       "separation": "door",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2229",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    },
+    {
+     "number": "EL01",
+     "label": null,
+     "size": null,
+     "tiles": [
+      "page1_r2c2.png"
+     ],
+     "only_seen_partial": true,
+     "in_pdf_text": true,
+     "conflicts": {},
+     "adjacent": [
+      {
+       "number": "2000D",
+       "separation": "wall",
+       "side": "right",
+       "neighbor_found": true,
+       "one_sided": false
+      },
+      {
+       "number": "2212",
+       "separation": "door",
+       "side": "left",
+       "neighbor_found": true,
+       "one_sided": false
+      }
+     ]
+    }
+   ],
+   "unnumbered_sections": [],
+   "access_problems": [
+    {
+     "number": "2010",
+     "label": "RESEARCH",
+     "problem": "only reachable through 2000A"
+    },
+    {
+     "number": "2014",
+     "label": "RESEARCH",
+     "problem": "only reachable through 2000A"
+    },
+    {
+     "number": "2016",
+     "label": "OFFICE",
+     "problem": "only reachable through 2000A"
+    },
+    {
+     "number": "2018",
+     "label": "OFFICE",
+     "problem": "no door or opening"
+    },
+    {
+     "number": "2020",
+     "label": "OFFICE",
+     "problem": "no door or opening"
+    },
+    {
+     "number": "2022",
+     "label": "OFFICE",
+     "problem": "no door or opening"
+    },
+    {
+     "number": "2024",
+     "label": "STORAGE",
+     "problem": "no door or opening"
+    },
+    {
+     "number": "2026",
+     "label": "STORAGE",
+     "problem": "no door or opening"
+    },
+    {
+     "number": "2028",
+     "label": "STORAGE",
+     "problem": "no door or opening"
+    },
+    {
+     "number": "2031",
+     "label": "COMPUTER CLASSROOM",
+     "problem": "no door or opening"
+    },
+    {
+     "number": "2050",
+     "label": "COMPUTER CLASSROOM",
+     "problem": "no door or opening"
+    },
+    {
+     "number": "2122A",
+     "label": "OFFICE",
+     "problem": "only reachable through 2122"
+    },
+    {
+     "number": "2122B",
+     "label": "OFFICE",
+     "problem": "only reachable through 2122J"
+    },
+    {
+     "number": "2122C",
+     "label": "OFFICE",
+     "problem": "only reachable through 2122E"
+    },
+    {
+     "number": "2122D",
+     "label": "OFFICE",
+     "problem": "only reachable through 2122F"
+    },
+    {
+     "number": "2122E",
+     "label": "STORAGE",
+     "problem": "only reachable through 2122C, 2122G"
+    },
+    {
+     "number": "2122J",
+     "label": "STORAGE",
+     "problem": "only reachable through 2122B, 2122H"
+    },
+    {
+     "number": "21S1",
+     "label": null,
+     "problem": "no door or opening"
+    },
+    {
+     "number": "2212",
+     "label": "STUDY",
+     "problem": "only reachable through 2210, EL01"
+    },
+    {
+     "number": "EL01",
+     "label": null,
+     "problem": "only reachable through 2212"
+    }
+   ],
+   "walkable_areas": [
+    [
+     "2100",
+     "2111",
+     "2112",
+     "2113",
+     "2113A",
+     "2113B",
+     "2113C",
+     "2113D",
+     "2116",
+     "2119",
+     "2119A",
+     "2119B",
+     "2120",
+     "2122",
+     "2122A",
+     "2122B",
+     "2122C",
+     "2122D",
+     "2122E",
+     "2122F",
+     "2122G",
+     "2122H",
+     "2122J",
+     "2125",
+     "2150"
+    ],
+    [
+     "2000A",
+     "2000B",
+     "2000C",
+     "2000D",
+     "2010",
+     "2014",
+     "2016",
+     "2033",
+     "2039",
+     "2041",
+     "2110",
+     "2210",
+     "2212",
+     "EL01"
+    ],
+    [
+     "2200",
+     "2213",
+     "2216",
+     "2217",
+     "2220",
+     "2221",
+     "2224",
+     "2225",
+     "2228",
+     "2229",
+     "22S2"
+    ]
+   ]
+  }
+ ]
+}

@@ -4,6 +4,7 @@ from google.adk.models.llm_response import LlmResponse
 from app.AI.full_agent.agent_builder import AgentBuilder
 from app.AI.full_agent.root_agent.schema import RootOutput
 from app.AI.full_agent.triage_agent.schema import TriageAgentOutput
+from app.AI.full_agent.triage_agent.tools import get_layout, triage_instruction_provider
 
 
 def take_out_fence(text: str) -> str:
@@ -34,5 +35,7 @@ triage_agent = AgentBuilder(
     description="An agent that separates and classifies queries within a full user query",
     input_schema=RootOutput,
     output_schema=TriageAgentOutput,
+    instruction=triage_instruction_provider,
+    tools=[get_layout],
     after_model_callback=strip_json_fences,
 )

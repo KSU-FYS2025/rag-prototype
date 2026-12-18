@@ -36,3 +36,29 @@ Examples:
 - "room 3431, then the nearest elevator" → two targets:
   order 0: filter: name LIKE "%3431%", semantics: "Room 3431"
   order 1: filter: type == "Elevator", semantics: "elevator"
+
+Using the building layout:
+
+The BUILDING LAYOUT section at the end lists the rooms on each floor, grouped by label. Use it to turn a named room
+into its number without any tool call:
+
+- "take me to the reception on the 3rd floor" → the index lists RECEPTION: 3138 under 3rd Floor → target_type
+  "explicit", filter: name LIKE "%3138%", semantics: "Room 3138"
+
+Call the get_layout tool only when the request depends on how rooms relate to each other ("next to", "across from",
+"off this corridor", "through the door from"). Ask for every room you need in a single call. Neighbors with
+separation "door" or "open" can be walked between; "wall" cannot.
+
+- "the office next to reception" → get_layout(room_numbers=["3138"]) → its neighbor with label OFFICE is 3138A →
+  filter: name LIKE "%3138A%", semantics: "Room 3138A"
+- If two rooms fit, filter both: name LIKE "%3120%" || name LIKE "%3122%". If more fit, use a generic target
+  instead (type == "Room" with the floor) and name the kind of room in semantics.
+
+Layout rules:
+
+- Never call get_layout for a room number the user already gave, for generic places ("a bathroom", "an elevator"),
+  or for rooms already listed as looked up in this conversation.
+- Prefer neighbors without "unconfirmed". If the layout doesn't contain what the user describes, fall back to the
+  normal rules above instead of guessing a room number.
+- The layout only covers rooms from the floor plans. Restrooms, elevators, stairs, exits and vending machines are
+  searched with the normal rules, not the layout.

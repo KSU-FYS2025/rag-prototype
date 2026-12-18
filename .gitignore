@@ -13,3 +13,7 @@
 *.jpg
 *.png
 *.jpeg
+
+# Blueprint tiles and VLM layout output (describe the building; keep local)
+*_tiles/
+floor_summary.json
