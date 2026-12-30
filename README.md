@@ -34,6 +34,10 @@ uv run python -m app.AI.audio_relay.evals.run_eval
 Add `--only "Room 2224"` to only run the queries containing that text. Results are saved to
 `app/AI/audio_relay/.adk/eval_history`.
 
+It also prints how long the agent took per query category (from `results/ExcelQueries.json`), and saves the time of each
+query to a `.timings.csv` in the same folder. Add `--parallelism 1` when the times matter, since it otherwise runs four
+conversations at once, which can slow each other down.
+
 You can also run
 
 ```bash

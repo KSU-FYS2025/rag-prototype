@@ -4,14 +4,18 @@ From the project root:
     uv run python -m app.AI.audio_relay.evals.run_eval
     uv run python -m app.AI.audio_relay.evals.run_eval --only "Room 2224"
 
-Results are saved to app/AI/audio_relay/.adk/eval_history, like `adk eval` does.
+Results are saved to app/AI/audio_relay/.adk/eval_history, like `adk eval` does, along
+with a .timings.csv of how long each query took. Use --parallelism 1 when the times
+matter, since conversations running at once can slow each other down.
 """
 
 import argparse
 import asyncio
+import json
 import re
 import uuid
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -44,6 +48,12 @@ from google.adk.sessions import InMemorySessionService
 
 from app.AI.audio_relay.agent import root_agent
 from app.AI.audio_relay.evals.live_conversation import run_live_conversation
+from app.AI.audio_relay.evals.timing import (
+    QueryTiming,
+    format_seconds,
+    print_timings_by_category,
+    save_timings,
+)
 
 APP_NAME = "audio_relay"
 USER_ID = "user"
@@ -55,6 +65,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[4]
 CONFIG_PATH = Path(__file__).with_name("test_config.json")
 # Shared with the text agent's eval so that both answer the same queries
 SCENARIOS_PATH = AGENTS_DIR / "full_agent" / "evals" / "excel_scenarios.json"
+# [query, category] pairs
+CATEGORIES_PATH = PROJECT_ROOT / "results" / "ExcelQueries.json"
+EVAL_HISTORY_DIR = AGENTS_DIR / APP_NAME / ".adk" / "eval_history"
 
 
 def load_eval_cases(only: str) -> list[EvalCase]:
@@ -73,10 +86,27 @@ def load_eval_cases(only: str) -> list[EvalCase]:
     ]
 
 
+def look_up_categories(queries: dict[str, str]) -> dict[str, str]:
+    """Returns the category of each query, keyed by eval id like `queries`."""
+    category_by_query = dict(json.loads(CATEGORIES_PATH.read_text(encoding="utf-8")))
+    missing = [query for query in queries.values() if query not in category_by_query]
+    if missing:
+        raise SystemExit(f"These queries have no category in {CATEGORIES_PATH}: {missing}")
+    return {eval_id: category_by_query[query] for eval_id, query in queries.items()}
+
+
 async def run_eval(only: str, parallelism: int) -> None:
     eval_cases = load_eval_cases(only)
     if not eval_cases:
         raise SystemExit(f"No scenario's starting prompt contains {only!r}.")
+
+    # These are all keyed by eval id
+    queries = {
+        case.eval_id: case.conversation_scenario.starting_prompt for case in eval_cases
+    }
+    categories = look_up_categories(queries)
+    timings: dict[str, QueryTiming] = {}
+    statuses: dict[str, str] = {}
 
     eval_config = get_evaluation_criteria_or_default(str(CONFIG_PATH))
     live_model_config = eval_config.live_model_config or LiveModelConfig()
@@ -96,7 +126,7 @@ async def run_eval(only: str, parallelism: int) -> None:
         )
         async with semaphore:
             try:
-                result.inferences = await run_live_conversation(
+                result.inferences, timing = await run_live_conversation(
                     runner=runner,
                     user_simulator=user_simulator_provider.provide(eval_case),
                     user_id=USER_ID,
@@ -104,11 +134,19 @@ async def run_eval(only: str, parallelism: int) -> None:
                     turn_timeout_seconds=live_model_config.timeout_seconds,
                 )
                 result.status = InferenceStatus.SUCCESS
+                timings[eval_case.eval_id] = timing
             except Exception as e:
                 # One broken conversation shouldn't stop the rest of the eval
                 result.status = InferenceStatus.FAILURE
                 result.error_message = f"{type(e).__name__}: {e}"
-        print(f"[live eval] {eval_case.eval_id}: inference {result.status.name}")
+        line = f"[live eval] {eval_case.eval_id}: inference {result.status.name}"
+        if timing := timings.get(eval_case.eval_id):
+            line += (
+                f" (first speech {format_seconds(timing.first_speech_seconds)},"
+                f" result {format_seconds(timing.result_seconds)},"
+                f" total {format_seconds(timing.total_seconds)})"
+            )
+        print(line)
         return result
 
     inference_results = await asyncio.gather(*(infer(case) for case in eval_cases))
@@ -131,12 +169,11 @@ async def run_eval(only: str, parallelism: int) -> None:
             eval_metrics=get_eval_metrics_from_config(eval_config)
         ),
     )
-    statuses = Counter()
     async for case_result in eval_service.evaluate(evaluate_request):
-        statuses[case_result.final_eval_status.name] += 1
+        statuses[case_result.eval_id] = case_result.final_eval_status.name
 
     print(f"\n{EVAL_SET_ID}: {len(eval_cases)} cases")
-    for status, count in statuses.items():
+    for status, count in Counter(statuses.values()).items():
         print(f"  {status}: {count}")
 
     # These count as FAILED above, but the agent's answer was never graded
@@ -145,6 +182,15 @@ async def run_eval(only: str, parallelism: int) -> None:
         print(f"\n{len(broken)} FAILED because the conversation itself broke:")
         for result in broken:
             print(f"  {result.eval_case_id}: {result.error_message}")
+
+    # Broken conversations have no timing, so they aren't in the statistics
+    if timings:
+        print_timings_by_category(timings, categories)
+    timings_path = (
+        EVAL_HISTORY_DIR / f"{EVAL_SET_ID}_{datetime.now():%Y%m%d_%H%M%S}.timings.csv"
+    )
+    save_timings(timings_path, queries, categories, statuses, timings)
+    print(f"\nTime per query saved to {timings_path}")
 
 
 if __name__ == "__main__":

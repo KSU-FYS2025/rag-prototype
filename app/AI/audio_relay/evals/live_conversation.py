@@ -12,7 +12,7 @@ from collections.abc import AsyncGenerator
 from contextlib import aclosing
 
 from google.adk import Runner
-from google.adk.agents import LiveRequestQueue, RunConfig
+from google.adk.agents import RunConfig
 from google.adk.evaluation.eval_case import Invocation
 from google.adk.evaluation.evaluation_generator import EvaluationGenerator
 from google.adk.evaluation.simulation.user_simulator import Status, UserSimulator
@@ -20,14 +20,23 @@ from google.adk.events import Event
 from google.genai import types
 
 from app.AI.audio_relay.evals.navigation_plan import plan_after_tool_responses
+from app.AI.audio_relay.evals.timing import (
+    QueryTiming,
+    TimedLiveRequestQueue,
+    TurnTimer,
+    to_query_timing,
+)
 from app.AI.audio_relay.tools import pending_clarifications
 from app.AI.full_agent.actions_agent.schema import ClarifyAction
 
 
-async def read_until_idle(live_events: AsyncGenerator[Event, None]) -> list[Event]:
+async def read_until_idle(
+    live_events: AsyncGenerator[Event, None], turn_timer: TurnTimer
+) -> list[Event]:
     """Returns the events up to and including the one where the model is done talking."""
     turn = []
     async for event in live_events:
+        turn_timer.event_received(event)
         turn.append(event)
         # IN_PROGRESS means the model has more to say for this prompt
         if (
@@ -77,8 +86,10 @@ async def run_live_conversation(
     user_id: str,
     session_id: str,
     turn_timeout_seconds: float,
-) -> list[Invocation]:
-    """Runs the simulated user against the live agent and returns one invocation per user turn.
+) -> tuple[list[Invocation], QueryTiming]:
+    """Runs the simulated user against the live agent.
+
+    Returns one invocation per user turn, and how long the agent took.
 
     The user's messages are sent as text. The voice websocket's part is played only as
     far as asking clarify questions, since those decide what the user says next.
@@ -86,7 +97,7 @@ async def run_live_conversation(
     await runner.session_service.create_session(
         app_name=runner.app_name, user_id=user_id, session_id=session_id
     )
-    live_request_queue = LiveRequestQueue()
+    live_request_queue = TimedLiveRequestQueue()
     # Same as the voice websocket
     run_config = RunConfig(
         response_modalities=["AUDIO"],
@@ -96,6 +107,7 @@ async def run_live_conversation(
 
     conversation: list[Event] = []
     plan: list[dict] = []
+    turn_timers: list[TurnTimer] = []
 
     try:
         async with aclosing(
@@ -123,9 +135,13 @@ async def run_live_conversation(
                     )
                 )
 
+                turn_timer = TurnTimer()
+                turn_timers.append(turn_timer)
+                live_request_queue.turn_timer = turn_timer
+
                 async with asyncio.timeout(turn_timeout_seconds):
                     live_request_queue.send_content(next_message.user_message)
-                    turn = await read_until_idle(live_events)
+                    turn = await read_until_idle(live_events, turn_timer)
 
                     updated_plan = plan_after_tool_responses(
                         plan, [r for e in turn for r in e.get_function_responses()]
@@ -142,11 +158,14 @@ async def run_live_conversation(
                                     role="user", parts=[types.Part(text=question)]
                                 )
                             )
-                            turn += await read_until_idle(live_events)
+                            turn += await read_until_idle(live_events, turn_timer)
 
                 conversation.extend(to_eval_events(turn, invocation_id))
     finally:
         live_request_queue.close()
         pending_clarifications.pop(session_id, None)
 
-    return EvaluationGenerator.convert_events_to_eval_invocations(conversation)
+    return (
+        EvaluationGenerator.convert_events_to_eval_invocations(conversation),
+        to_query_timing(turn_timers),
+    )
