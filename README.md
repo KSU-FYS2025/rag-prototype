@@ -58,6 +58,8 @@ picker, navigate to the root of the backend project, then click save.
 
 ### Running on Docker:
 
+NOTE: These instructions are super outdated. Take everything here with a grain of salt
+
 In order to setup the docker, ensure you have downloaded and
 installed [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 and followed their setup directions. Once setup, go to the project in pycharm (you may need to clone
