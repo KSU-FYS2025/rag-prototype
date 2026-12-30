@@ -22,7 +22,19 @@ PYTHONPATH=<Project Root Directory> uv run adk web app/AI --host <IP of the VM> 
 ```
 
 to access the adk test suite. This is really only used for running the adk eval sets. The current used one is called
-excel_queries You can also run
+excel_queries
+
+That only covers the text agent (`full_agent`). To run the same queries on the live agent (`audio_relay`), run this from
+the project root instead of using adk web or `adk eval`, whose live mode doesn't work with this agent:
+
+```bash
+uv run python -m app.AI.audio_relay.evals.run_eval
+```
+
+Add `--only "Room 2224"` to only run the queries containing that text. Results are saved to
+`app/AI/audio_relay/.adk/eval_history`.
+
+You can also run
 
 ```bash
 CUDA_VISIBLE_DEVICES=2 uv run fastapi dev --host <IP of the VM> --port 8000
