@@ -19,7 +19,7 @@ dependencies = [
     "sentence-transformers",
     "httpx2>=0.28.1",
     "pytest-asyncio>=1.4.0",
-    "google-adk>=2.11.0",
+    "google-adk==2.11.0",
     "google-adk[eval]",
     "pydantic>=2.12.4",
     "requests>=2.32.5",
