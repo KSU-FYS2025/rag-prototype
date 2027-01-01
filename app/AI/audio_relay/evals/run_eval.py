@@ -5,8 +5,8 @@ From the project root:
     uv run python -m app.AI.audio_relay.evals.run_eval --only "Room 2224"
 
 Results are saved to app/AI/audio_relay/.adk/eval_history, like `adk eval` does, along
-with a .timings.csv of how long each query took. Use --parallelism 1 when the times
-matter, since conversations running at once can slow each other down.
+with a .timings.csv of the time and tokens each query took. Use --parallelism 1 when the
+times matter, since conversations running at once can slow each other down.
 """
 
 import argparse
@@ -48,12 +48,14 @@ from google.adk.sessions import InMemorySessionService
 
 from app.AI.audio_relay.agent import root_agent
 from app.AI.audio_relay.evals.live_conversation import run_live_conversation
-from app.AI.audio_relay.evals.timing import (
-    QueryTiming,
+from app.AI.audio_relay.evals.report import (
+    QueryMeasurements,
     format_seconds,
-    print_timings_by_category,
-    save_timings,
+    format_tokens,
+    print_statistics_by_category,
+    save_measurements,
 )
+from app.AI.audio_relay.evals.token_usage import count_tool_tokens
 
 APP_NAME = "audio_relay"
 USER_ID = "user"
@@ -105,8 +107,9 @@ async def run_eval(only: str, parallelism: int) -> None:
         case.eval_id: case.conversation_scenario.starting_prompt for case in eval_cases
     }
     categories = look_up_categories(queries)
-    timings: dict[str, QueryTiming] = {}
+    measurements: dict[str, QueryMeasurements] = {}
     statuses: dict[str, str] = {}
+    count_tool_tokens()
 
     eval_config = get_evaluation_criteria_or_default(str(CONFIG_PATH))
     live_model_config = eval_config.live_model_config or LiveModelConfig()
@@ -126,7 +129,7 @@ async def run_eval(only: str, parallelism: int) -> None:
         )
         async with semaphore:
             try:
-                result.inferences, timing = await run_live_conversation(
+                result.inferences, measured = await run_live_conversation(
                     runner=runner,
                     user_simulator=user_simulator_provider.provide(eval_case),
                     user_id=USER_ID,
@@ -134,17 +137,19 @@ async def run_eval(only: str, parallelism: int) -> None:
                     turn_timeout_seconds=live_model_config.timeout_seconds,
                 )
                 result.status = InferenceStatus.SUCCESS
-                timings[eval_case.eval_id] = timing
+                measurements[eval_case.eval_id] = measured
             except Exception as e:
                 # One broken conversation shouldn't stop the rest of the eval
                 result.status = InferenceStatus.FAILURE
                 result.error_message = f"{type(e).__name__}: {e}"
         line = f"[live eval] {eval_case.eval_id}: inference {result.status.name}"
-        if timing := timings.get(eval_case.eval_id):
+        if measured := measurements.get(eval_case.eval_id):
+            timing = measured.timing
             line += (
                 f" (first speech {format_seconds(timing.first_speech_seconds)},"
                 f" result {format_seconds(timing.result_seconds)},"
-                f" total {format_seconds(timing.total_seconds)})"
+                f" total {format_seconds(timing.total_seconds)},"
+                f" {format_tokens(measured.tokens.total_tokens)} tokens)"
             )
         print(line)
         return result
@@ -183,14 +188,14 @@ async def run_eval(only: str, parallelism: int) -> None:
         for result in broken:
             print(f"  {result.eval_case_id}: {result.error_message}")
 
-    # Broken conversations have no timing, so they aren't in the statistics
-    if timings:
-        print_timings_by_category(timings, categories)
-    timings_path = (
+    # Broken conversations weren't measured, so they aren't in the statistics
+    if measurements:
+        print_statistics_by_category(measurements, categories)
+    csv_path = (
         EVAL_HISTORY_DIR / f"{EVAL_SET_ID}_{datetime.now():%Y%m%d_%H%M%S}.timings.csv"
     )
-    save_timings(timings_path, queries, categories, statuses, timings)
-    print(f"\nTime per query saved to {timings_path}")
+    save_measurements(csv_path, queries, categories, statuses, measurements)
+    print(f"\nTime and tokens per query saved to {csv_path}")
 
 
 if __name__ == "__main__":

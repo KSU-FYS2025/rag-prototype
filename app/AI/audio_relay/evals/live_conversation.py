@@ -20,23 +20,31 @@ from google.adk.events import Event
 from google.genai import types
 
 from app.AI.audio_relay.evals.navigation_plan import plan_after_tool_responses
+from app.AI.audio_relay.evals.report import QueryMeasurements
 from app.AI.audio_relay.evals.timing import (
-    QueryTiming,
     TimedLiveRequestQueue,
     TurnTimer,
     to_query_timing,
+)
+from app.AI.audio_relay.evals.token_usage import (
+    TokenCounter,
+    current_tool_tokens,
+    to_query_token_usage,
 )
 from app.AI.audio_relay.tools import pending_clarifications
 from app.AI.full_agent.actions_agent.schema import ClarifyAction
 
 
 async def read_until_idle(
-    live_events: AsyncGenerator[Event, None], turn_timer: TurnTimer
+    live_events: AsyncGenerator[Event, None],
+    turn_timer: TurnTimer,
+    live_tokens: TokenCounter,
 ) -> list[Event]:
     """Returns the events up to and including the one where the model is done talking."""
     turn = []
     async for event in live_events:
         turn_timer.event_received(event)
+        live_tokens.add(event.usage_metadata)
         turn.append(event)
         # IN_PROGRESS means the model has more to say for this prompt
         if (
@@ -86,10 +94,12 @@ async def run_live_conversation(
     user_id: str,
     session_id: str,
     turn_timeout_seconds: float,
-) -> tuple[list[Invocation], QueryTiming]:
+) -> tuple[list[Invocation], QueryMeasurements]:
     """Runs the simulated user against the live agent.
 
-    Returns one invocation per user turn, and how long the agent took.
+    Returns one invocation per user turn, and the time and tokens the agent took.
+    Conversations that run at once must each be in their own asyncio task, and
+    count_tool_tokens must have been called for the tools' tokens to be counted.
 
     The user's messages are sent as text. The voice websocket's part is played only as
     far as asking clarify questions, since those decide what the user says next.
@@ -108,6 +118,10 @@ async def run_live_conversation(
     conversation: list[Event] = []
     plan: list[dict] = []
     turn_timers: list[TurnTimer] = []
+    live_tokens = TokenCounter()
+    tool_tokens = TokenCounter()
+    # Has to be set before run_live starts the tasks that the tools run in
+    current_tool_tokens.set(tool_tokens)
 
     try:
         async with aclosing(
@@ -141,7 +155,7 @@ async def run_live_conversation(
 
                 async with asyncio.timeout(turn_timeout_seconds):
                     live_request_queue.send_content(next_message.user_message)
-                    turn = await read_until_idle(live_events, turn_timer)
+                    turn = await read_until_idle(live_events, turn_timer, live_tokens)
 
                     updated_plan = plan_after_tool_responses(
                         plan, [r for e in turn for r in e.get_function_responses()]
@@ -158,7 +172,9 @@ async def run_live_conversation(
                                     role="user", parts=[types.Part(text=question)]
                                 )
                             )
-                            turn += await read_until_idle(live_events, turn_timer)
+                            turn += await read_until_idle(
+                                live_events, turn_timer, live_tokens
+                            )
 
                 conversation.extend(to_eval_events(turn, invocation_id))
     finally:
@@ -167,5 +183,8 @@ async def run_live_conversation(
 
     return (
         EvaluationGenerator.convert_events_to_eval_invocations(conversation),
-        to_query_timing(turn_timers),
+        QueryMeasurements(
+            timing=to_query_timing(turn_timers),
+            tokens=to_query_token_usage(live_tokens, tool_tokens),
+        ),
     )
