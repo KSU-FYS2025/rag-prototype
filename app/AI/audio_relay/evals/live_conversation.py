@@ -1,15 +1,13 @@
 """Holds one eval conversation with the live agent.
 
 This replaces ADK's built-in live inference (`live_model_config` with `adk eval` or
-`adk web`), which as of ADK 2.11 doesn't work with this agent:
-    * It runs every tool call a second time, on top of the live flow running it.
-    * It ignores the first turn_complete after a tool call, but Gemini 3.x Live only
-      sends one, so the turn never ends and the case times out.
+`adk web`), which as of ADK 2.11 runs every tool call a second time, on top of the live
+flow running it.
 """
 
 import asyncio
-from collections.abc import AsyncGenerator
-from contextlib import aclosing
+from collections.abc import AsyncGenerator, AsyncIterator
+from contextlib import aclosing, asynccontextmanager
 
 from google.adk import Runner
 from google.adk.agents import RunConfig
@@ -35,24 +33,95 @@ from app.AI.audio_relay.tools import pending_clarifications
 from app.AI.full_agent.actions_agent.schema import ClarifyAction
 
 
-async def read_until_idle(
+# How long the model may stay silent after a tool result before its turn counts as over
+SILENT_REPLY_SECONDS = 15
+
+
+@asynccontextmanager
+async def read_in_background(
     live_events: AsyncGenerator[Event, None],
+) -> AsyncIterator[asyncio.Queue[Event]]:
+    """Yields a queue that the live session's events are put in as they arrive.
+
+    Waiting on the queue can time out, while cancelling a read of live_events itself
+    would end the session. The queue shuts down when the session ends.
+    """
+    events: asyncio.Queue[Event] = asyncio.Queue()
+    session_errors: list[Exception] = []
+
+    async def read() -> None:
+        try:
+            async with aclosing(live_events):
+                async for event in live_events:
+                    events.put_nowait(event)
+        except Exception as e:
+            session_errors.append(e)
+        finally:
+            events.shutdown()
+
+    reader = asyncio.create_task(read())
+    try:
+        yield events
+    except asyncio.QueueShutDown:
+        if session_errors:
+            raise session_errors[0]
+        raise RuntimeError("The live session ended before the model finished its turn.")
+    finally:
+        reader.cancel()
+        await asyncio.gather(reader, return_exceptions=True)
+
+
+def has_speech(event: Event) -> bool:
+    parts = (event.content and event.content.parts) or []
+    return any(part.inline_data for part in parts) or bool(
+        event.output_transcription and event.output_transcription.text
+    )
+
+
+async def read_until_idle(
+    live_events: asyncio.Queue[Event],
     turn_timer: TurnTimer,
     live_tokens: TokenCounter,
 ) -> list[Event]:
-    """Returns the events up to and including the one where the model is done talking."""
+    """Returns the events up to and including the one where the model is done talking.
+
+    Calling a tool ends the model's turn, and its reply to the result is another turn.
+    The first turn_complete usually arrives while the tool is still running, so ADK hands
+    it over right after the result. It doesn't mean that the model is done.
+    """
     turn = []
-    async for event in live_events:
+    # A tool result was sent, and the model hasn't said or done anything since
+    reply_pending = False
+    tool_call_turn_ended = False
+
+    while True:
+        can_stay_silent = reply_pending and tool_call_turn_ended
+        try:
+            async with asyncio.timeout(
+                SILENT_REPLY_SECONDS if can_stay_silent else None
+            ):
+                event = await live_events.get()
+        except TimeoutError:
+            return turn
+
         turn_timer.event_received(event)
         live_tokens.add(event.usage_metadata)
         turn.append(event)
+
+        if event.get_function_responses():
+            reply_pending = True
+            tool_call_turn_ended = False
+        elif event.get_function_calls() or has_speech(event):
+            reply_pending = False
+
         # IN_PROGRESS means the model has more to say for this prompt
         if (
             event.turn_complete
             and event.interaction_status != types.InteractionStatus.IN_PROGRESS
         ):
-            return turn
-    raise RuntimeError("The live session ended before the model finished its turn.")
+            if not reply_pending or tool_call_turn_ended:
+                return turn
+            tool_call_turn_ended = True
 
 
 def to_eval_events(turn: list[Event], invocation_id: str) -> list[Event]:
@@ -120,11 +189,11 @@ async def run_live_conversation(
     turn_timers: list[TurnTimer] = []
     live_tokens = TokenCounter()
     tool_tokens = TokenCounter()
-    # Has to be set before run_live starts the tasks that the tools run in
+    # Has to be set before the live session's tasks start, since the tools run in them
     current_tool_tokens.set(tool_tokens)
 
     try:
-        async with aclosing(
+        async with read_in_background(
             runner.run_live(
                 user_id=user_id,
                 session_id=session_id,

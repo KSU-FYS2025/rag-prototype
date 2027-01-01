@@ -53,8 +53,8 @@ class TurnTimer:
 class TimedLiveRequestQueue(LiveRequestQueue):
     """Tells the current turn's timer when ADK takes a message to send it.
 
-    ADK only connects once the first turn has started, and only reads the queue once
-    connected. Starting the clock here keeps the connection time out of the first turn.
+    ADK only reads the queue once it has connected, which can be after the first message
+    was queued. Starting the clock here keeps the connection time out of the first turn.
     """
 
     def __init__(self) -> None:
